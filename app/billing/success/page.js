@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, Suspense } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import Navbar from '@/components/navbar'
@@ -44,10 +44,14 @@ function SuccessPage() {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       <div className="flex-1 flex items-center justify-center p-4 hero-grid">
-        <SuccessInner />
+        <Suspense fallback={<Loader2 className="w-6 h-6 animate-spin text-blue-600" />}>
+          <SuccessInner />
+        </Suspense>
       </div>
     </div>
   )
 }
+
+export const dynamic = 'force-dynamic'
 
 export default SuccessPage
